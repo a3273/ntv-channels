@@ -4,6 +4,8 @@ Non risolve piu' i token alla generazione (scadono entro 24h): restituisce
 URL STABILI del worker, che fa il resolve al volo su
 chat.cfbu247.sbs/api/resolve-dlstream/<id> e rinnova i token da solo
 (proattivo a 23h + reattivo su 401/403). La playlist non cambia MAI.
+
+URL: /live?ch=<id>&p=ntv -> il worker usa SEMPRE il provider ntv.
 """
 
 WORKER_BASE = "https://resolvers.simone-scorrano-2011.workers.dev"
@@ -16,7 +18,7 @@ def resolve(channel, stream):
     if not ch:
         raise ValueError("servono slug o query")
     return {
-        "url": f"{WORKER_BASE}/live?ch={ch}",
+        "url": f"{WORKER_BASE}/live?ch={ch}&p=ntv",
         "provider": "ntv",
         "quality": "HD",
         "headers": {},
